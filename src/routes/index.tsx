@@ -330,8 +330,8 @@ function Why() {
 
 function Booking() {
   return (
-    <section id="booking" className="bg-ink py-28 text-ink-foreground">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[1fr_1.3fr]">
+    <section id="booking" className="bg-ink py-20 text-ink-foreground">
+      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-6 lg:grid-cols-[1fr_1.3fr]">
         <Reveal>
           <Eyebrow>Reservations</Eyebrow>
           <h2 className="font-display text-5xl sm:text-6xl">Book your appointment</h2>
@@ -340,8 +340,12 @@ function Booking() {
             <a href="tel:+923456293535" className="flex items-center gap-3 hover:text-gold"><Phone className="h-4 w-4 text-gold" /> Appointments: 0345-6293535</a>
             <p className="flex items-center gap-3"><Clock className="h-4 w-4 text-gold" /> Open 7 days · 10:00 AM – 7:30 PM</p>
           </div>
+          <div className="relative mt-10 hidden overflow-hidden rounded-2xl lg:block">
+            <img src={mehndi} alt="Mehndi bridal look by Nikhar" loading="lazy" className="h-56 w-full object-cover transition-transform duration-700 hover:scale-105" />
+            <p className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-ink/90 to-transparent p-5 text-sm">Free bridal consultation with every booking request</p>
+          </div>
         </Reveal>
-        <Reveal delay={150} className="border border-ink-foreground/15 p-8 sm:p-12"><BookingForm /></Reveal>
+        <Reveal delay={150} className="flex items-center rounded-2xl border border-ink-foreground/15 p-8 sm:p-10"><BookingForm /></Reveal>
       </div>
     </section>
   );
