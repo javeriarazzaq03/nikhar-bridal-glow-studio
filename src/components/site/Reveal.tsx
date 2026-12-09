@@ -23,8 +23,7 @@ export function Reveal({ children, className = "", delay = 0 }: { children: Reac
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.35em] text-gold">
-      <span className="h-px w-10 bg-gold" />
+    <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-gold">
       {children}
     </p>
   );

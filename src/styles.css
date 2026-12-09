@@ -174,15 +174,12 @@
   html { scroll-behavior: smooth; }
 }
 @utility text-gold-gradient {
-  background: var(--gradient-gold);
-  background-clip: text;
-  color: transparent;
+  color: var(--gold);
 }
-@utility bg-gold-gradient { background: var(--gradient-gold); }
+@utility bg-gold-gradient { background: var(--gold); }
 @utility glass {
-  background: color-mix(in oklab, var(--ink) 45%, transparent);
-  backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in oklab, var(--gold) 35%, transparent);
+  background: color-mix(in oklab, var(--ink) 70%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink-foreground) 15%, transparent);
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @utility animate-rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }

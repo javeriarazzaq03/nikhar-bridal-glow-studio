@@ -39,17 +39,17 @@ export function BookingForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6 sm:grid-cols-2">
       <div>
-        <label htmlFor="name" className="text-[11px] uppercase tracking-[0.3em] text-gold">Full Name</label>
+        <label htmlFor="name" className="text-[11px] uppercase tracking-[0.14em] text-gold">Full Name</label>
         <input id="name" name="name" maxLength={100} placeholder="Your name" className={field} />
         <Err k="name" />
       </div>
       <div>
-        <label htmlFor="phone" className="text-[11px] uppercase tracking-[0.3em] text-gold">Phone Number</label>
+        <label htmlFor="phone" className="text-[11px] uppercase tracking-[0.14em] text-gold">Phone Number</label>
         <input id="phone" name="phone" type="tel" maxLength={20} placeholder="03xx-xxxxxxx" className={field} />
         <Err k="phone" />
       </div>
       <div>
-        <label htmlFor="event" className="text-[11px] uppercase tracking-[0.3em] text-gold">Event Type</label>
+        <label htmlFor="event" className="text-[11px] uppercase tracking-[0.14em] text-gold">Event Type</label>
         <select id="event" name="event" defaultValue="" className={`${field} [&>option]:bg-ink`}>
           <option value="" disabled>Select a service</option>
           {EVENT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -57,20 +57,20 @@ export function BookingForm() {
         <Err k="event" />
       </div>
       <div>
-        <label htmlFor="date" className="text-[11px] uppercase tracking-[0.3em] text-gold">Preferred Date</label>
+        <label htmlFor="date" className="text-[11px] uppercase tracking-[0.14em] text-gold">Preferred Date</label>
         <input id="date" name="date" type="date" className={`${field} [color-scheme:dark]`} />
         <Err k="date" />
       </div>
       <div className="sm:col-span-2">
-        <label htmlFor="message" className="text-[11px] uppercase tracking-[0.3em] text-gold">Message</label>
+        <label htmlFor="message" className="text-[11px] uppercase tracking-[0.14em] text-gold">Message</label>
         <textarea id="message" name="message" rows={3} maxLength={1000} placeholder="Tell us about your event, look or questions" className={`${field} resize-none`} />
       </div>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row">
-        <button type="submit" className="bg-gold-gradient px-8 py-4 text-xs font-medium uppercase tracking-[0.3em] text-ink transition-transform hover:-translate-y-0.5">
+        <button type="submit" className="bg-gold-gradient px-8 py-4 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-transform hover:opacity-90">
           Request Appointment
         </button>
         <a href={waLink("Assalam o Alaikum, I'd like to book an appointment at Nikhar Salon & Studio.")} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 border border-gold/50 px-8 py-4 text-xs uppercase tracking-[0.3em] text-ink-foreground transition-colors hover:bg-gold/10">
+          className="inline-flex items-center justify-center gap-2 border border-gold/50 px-8 py-4 text-xs uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-gold/10">
           <MessageCircle className="h-4 w-4" /> Book on WhatsApp
         </a>
       </div>
