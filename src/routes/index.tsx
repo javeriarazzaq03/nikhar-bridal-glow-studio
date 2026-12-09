@@ -34,8 +34,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const btnGold = "inline-flex items-center justify-center gap-2 bg-gold-gradient px-8 py-4 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-all hover:opacity-90";
-const btnGhost = "inline-flex items-center justify-center gap-2 border border-gold/60 px-8 py-4 text-xs uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-gold/15";
+const btnGold = "rounded-full inline-flex items-center justify-center gap-2 bg-gold-gradient px-8 py-4 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-all hover:opacity-90";
+const btnGhost = "rounded-full inline-flex items-center justify-center gap-2 border border-gold/60 px-8 py-4 text-xs uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-gold/15";
 
 function Header() {
   const [open, setOpen] = useState(false);
@@ -51,7 +51,7 @@ function Header() {
             <a key={n.href} href={n.href} className="text-[11px] uppercase tracking-[0.14em] text-ink-foreground/80 transition-colors hover:text-gold">{n.label}</a>
           ))}
         </nav>
-        <a href="#booking" className="hidden bg-gold-gradient px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink lg:inline-block">Book Now</a>
+        <a href="#booking" className="hidden rounded-full bg-gold-gradient px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink lg:inline-block">Book Now</a>
         <button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="text-ink-foreground lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
@@ -117,7 +117,7 @@ function About() {
         </p>
         <div className="mt-10 grid grid-cols-2 gap-px bg-border">
           {stats.map(([n, l]) => (
-            <div key={l} className="bg-background p-6 transition-colors hover:bg-secondary">
+            <div key={l} className="bg-background p-6 transition-all duration-500 hover:bg-ink hover:text-ink-foreground">
               <p className="font-display text-5xl text-foreground">{n}</p>
               <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{l}</p>
             </div>
@@ -145,8 +145,8 @@ function Services() {
         <div className="space-y-28">
           {SERVICES.map((s, i) => (
             <Reveal key={s.title} className={`grid gap-12 lg:grid-cols-2 lg:items-center ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <div className="group overflow-hidden">
-                <img src={s.img} alt={s.title} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform  lg:aspect-[5/6]" />
+              <div className="group overflow-hidden rounded-2xl">
+                <img src={s.img} alt={s.title} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:aspect-[5/6]" />
               </div>
               <div>
                 <p className="text-[11px] uppercase tracking-[0.14em] text-gold">0{i + 1} — {s.tag}</p>
@@ -162,7 +162,7 @@ function Services() {
                   <div className="mt-8">
                     <p className="text-[11px] uppercase tracking-[0.14em] text-ink-foreground/50">Featured Artists</p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {s.artists.map((a) => <span key={a} className="border border-ink-foreground/20 px-4 py-2 text-sm">{a}</span>)}
+                      {s.artists.map((a) => <span key={a} className="rounded-full border border-ink-foreground/20 px-4 py-2 text-sm">{a}</span>)}
                     </div>
                   </div>
                 )}
@@ -208,16 +208,16 @@ function Portfolio() {
       <div className="mt-12 flex flex-wrap justify-center gap-2">
         {CATS.map((c) => (
           <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
-            className={`px-5 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${cat === c ? "bg-ink text-ink-foreground" : "border border-border text-muted-foreground hover:border-gold hover:text-foreground"}`}>
+            className={`rounded-full px-5 py-2 text-[11px] uppercase tracking-[0.14em] transition-colors ${cat === c ? "bg-ink text-ink-foreground" : "border border-border text-muted-foreground hover:border-gold hover:text-foreground"}`}>
             {c}
           </button>
         ))}
       </div>
       <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
         {shown.map((g) => (
-          <figure key={g.title} className="group relative overflow-hidden">
-            <img src={g.img} alt={g.title} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform " />
-            <figcaption className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-ink/85 via-transparent to-transparent p-5 text-ink-foreground opacity-90 transition-opacity group-hover:opacity-100">
+          <figure key={g.title} className="group relative animate-rise overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+            <img src={g.img} alt={g.title} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <figcaption className="absolute inset-0 flex flex-col justify-end bg-linear-to-t from-ink/85 via-transparent to-transparent p-5 text-ink-foreground transition-all duration-500 [&>span]:translate-y-2 [&>span]:transition-transform [&>span]:duration-500 group-hover:[&>span]:translate-y-0">
               <span className="text-[10px] uppercase tracking-[0.14em] text-gold">{g.cat}</span>
               <span className="font-display text-2xl">{g.title}</span>
             </figcaption>
@@ -317,10 +317,10 @@ function Why() {
       </Reveal>
       <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([Icon, t, d]) => (
-          <div key={t} className="bg-background p-10">
-            <Icon className="h-8 w-8 text-gold" strokeWidth={1.2} />
+          <div key={t} className="group bg-background p-10 transition-colors duration-500 hover:bg-ink hover:text-ink-foreground">
+            <Icon className="h-8 w-8 text-gold transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-6" strokeWidth={1.2} />
             <h3 className="mt-6 font-display text-3xl">{t}</h3>
-            <p className="mt-2 font-light text-muted-foreground">{d}</p>
+            <p className="mt-2 font-light text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{d}</p>
           </div>
         ))}
       </div>
@@ -362,7 +362,7 @@ function Visit() {
             <div key={t}>
               <Icon className="h-6 w-6 text-gold" strokeWidth={1.4} />
               <h3 className="mt-4 font-display text-2xl">{t}</h3>
-              <p className="mt-2 font-light text-muted-foreground">{d}</p>
+              <p className="mt-2 font-light text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{d}</p>
             </div>
           ))}
           <div>
@@ -395,8 +395,8 @@ function Footer() {
             </div>
           </div>
           <div className="mt-10 flex gap-3">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="glass flex items-center gap-2 px-4 py-2 text-xs hover:text-gold"><Instagram className="h-4 w-4" /> 37K+</a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="glass flex items-center gap-2 px-4 py-2 text-xs hover:text-gold"><Facebook className="h-4 w-4" /> 7.5K+</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="glass flex items-center gap-2 rounded-full px-4 py-2 text-xs hover:text-gold"><Instagram className="h-4 w-4" /> 37K+</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="glass flex items-center gap-2 rounded-full px-4 py-2 text-xs hover:text-gold"><Facebook className="h-4 w-4" /> 7.5K+</a>
           </div>
         </div>
         <iframe

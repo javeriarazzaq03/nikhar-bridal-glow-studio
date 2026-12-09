@@ -66,11 +66,11 @@ export function BookingForm() {
         <textarea id="message" name="message" rows={3} maxLength={1000} placeholder="Tell us about your event, look or questions" className={`${field} resize-none`} />
       </div>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row">
-        <button type="submit" className="bg-gold-gradient px-8 py-4 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-transform hover:opacity-90">
+        <button type="submit" className="rounded-full bg-gold-gradient px-8 transition-all hover:shadow-lg py-4 text-xs font-medium uppercase tracking-[0.14em] text-ink transition-transform hover:opacity-90">
           Request Appointment
         </button>
         <a href={waLink("Assalam o Alaikum, I'd like to book an appointment at Nikhar Salon & Studio.")} target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 border border-gold/50 px-8 py-4 text-xs uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-gold/10">
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-8 py-4 text-xs uppercase tracking-[0.14em] text-ink-foreground transition-colors hover:bg-gold/10">
           <MessageCircle className="h-4 w-4" /> Book on WhatsApp
         </a>
       </div>
