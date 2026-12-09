@@ -117,7 +117,7 @@ function About() {
         </p>
         <div className="mt-10 grid grid-cols-2 gap-px bg-border">
           {stats.map(([n, l]) => (
-            <div key={l} className="bg-background p-6 transition-all duration-500 hover:bg-ink hover:text-ink-foreground">
+            <div key={l} className="bg-background p-6 transition-all duration-500 hover:bg-secondary">
               <p className="font-display text-5xl text-foreground">{n}</p>
               <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{l}</p>
             </div>
@@ -317,10 +317,10 @@ function Why() {
       </Reveal>
       <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
         {items.map(([Icon, t, d]) => (
-          <div key={t} className="group bg-background p-10 transition-colors duration-500 hover:bg-ink hover:text-ink-foreground">
+          <div key={t} className="group bg-background p-10 transition-colors duration-500 hover:bg-secondary">
             <Icon className="h-8 w-8 text-gold transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-6" strokeWidth={1.2} />
             <h3 className="mt-6 font-display text-3xl">{t}</h3>
-            <p className="mt-2 font-light text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{d}</p>
+            <p className="mt-2 font-light text-muted-foreground transition-colors">{d}</p>
           </div>
         ))}
       </div>
@@ -362,7 +362,7 @@ function Visit() {
             <div key={t}>
               <Icon className="h-6 w-6 text-gold" strokeWidth={1.4} />
               <h3 className="mt-4 font-display text-2xl">{t}</h3>
-              <p className="mt-2 font-light text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{d}</p>
+              <p className="mt-2 font-light text-muted-foreground transition-colors">{d}</p>
             </div>
           ))}
           <div>
