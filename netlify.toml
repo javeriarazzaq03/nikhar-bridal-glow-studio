@@ -1,0 +1,8 @@
+# On Netlify, Nitro (bundled by @lovable.dev/vite-tanstack-config) detects the
+# platform and uses its `netlify` preset: static files are written to `dist`
+# and the SSR server function to `.netlify/functions-internal`, which Netlify
+# picks up automatically. `dist/client` is only produced for Cloudflare-style
+# builds, so publishing it fails the deploy.
+[build]
+  command = "bun run build"
+  publish = "dist"
